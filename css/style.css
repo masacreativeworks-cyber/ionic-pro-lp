@@ -1,0 +1,1288 @@
+@charset "UTF-8";
+
+/* =========================================================
+   IONIC PRO LP
+   - PC: Figma「IONIC PRO LP_PC」(1440px)
+   - SP: Figma「IONIC PRO LP_SP」(402px) / ブレイクポイント 768px
+   ========================================================= */
+
+/* ---------- デザイントークン ---------- */
+:root {
+  --color-main: #f8f1ee;      /* ページ背景 */
+  --color-surface: #fffdfc;   /* 白っぽいセクション背景 */
+  --color-white: #ffffff;
+  --color-pink-light: #f2e6e2;
+  --color-image-bg: #eadfda;
+  --color-accent: #d9a5a0;
+  --color-accent-text: #a34e65;
+  --color-dark: #352825;      /* 見出し・ボタン */
+  --color-darker: #2a201e;
+  --color-text: #665552;
+  --color-text-sub: #786763;
+  --color-text-muted: #8c7b76;
+  --color-line: #e5d5cf;
+  --color-line-dark: #cbb8b2;
+  --color-swatch-line: #bca9a3;
+
+  --font-en: "Jost", "Noto Sans JP", sans-serif;
+  --font-ja: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+
+  --container-width: 1440px;
+  --container-padding: 80px;
+  --grid-gap: 24px;
+  --section-padding: 128px;
+  --header-gap: 56px;
+}
+
+/* ---------- リセット ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-main);
+  color: var(--color-dark);
+  font-family: var(--font-ja);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+small {
+  font-size: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- 共通レイアウト ---------- */
+.page-wrapper {
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.section {
+  padding: var(--section-padding) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* 画像枠：画像をトリミングして敷き詰める */
+.hero-visual img,
+.features-visual img,
+.comparison-figure img,
+.step-image img,
+.color-image img,
+.cta-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-visual,
+.features-visual,
+.comparison-figure,
+.step-image,
+.color-image,
+.cta-image {
+  background-color: var(--color-image-bg);
+  overflow: hidden;
+}
+
+/* 日本語の改行位置の調整：文節ごとに <span class="phrase"> で囲み、
+   文節の途中で改行されないようにする（行に収まらない長さのときだけ中で折り返す） */
+.phrase {
+  display: inline-block;
+}
+
+/* ---------- セクション見出し ---------- */
+.section-header {
+  text-align: center;
+}
+
+.section-label {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19.5px;
+  letter-spacing: 3.64px;
+  color: var(--color-accent-text);
+}
+
+.section-title {
+  padding-top: 12px;
+  font-weight: 500;
+  font-size: 34.56px;
+  line-height: 51.84px;
+  letter-spacing: 2.07px;
+  color: var(--color-dark);
+}
+
+.section-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: 20px;
+  font-size: 16px;
+  line-height: 30.4px;
+  color: var(--color-text);
+}
+
+/* ---------- 価格 ---------- */
+.price {
+  width: 322px;
+  max-width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-en);
+  font-weight: 500;
+  letter-spacing: 1.28px;
+  color: var(--color-dark);
+}
+
+.price-num {
+  font-size: 32px;
+  line-height: 48px;
+}
+
+.price-tax {
+  font-family: var(--font-ja);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+/* ---------- 購入ボタン ---------- */
+.cta-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 64px;
+  padding: 0 28px;
+  border: 1px solid var(--color-dark);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: 1.92px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+.cta-button:focus-visible,
+a:focus-visible,
+.spec-table-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+/* ---------- 番号付きカード（詳細機能・比較ポイント共通） ---------- */
+.item-number {
+  flex-shrink: 0;
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 19.5px;
+  letter-spacing: 2.08px;
+  color: var(--color-accent-text);
+}
+
+.item-title {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 27.9px;
+  color: var(--color-dark);
+}
+
+.item-desc {
+  padding-top: 8px;
+  font-size: 16px;
+  line-height: 28.8px;
+  color: var(--color-text);
+}
+
+/* =========================================================
+   ヒーローエリア
+   ========================================================= */
+.hero {
+  padding: 32px 0 64px;
+  background-color: var(--color-main);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: var(--grid-gap);
+  min-height: 664px;
+}
+
+.hero-brand-wrap {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  padding-top: 12px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+}
+
+.hero-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding-left: 3.4px; /* letter-spacing分を補正して中央に */
+  border: 1px solid var(--color-dark);
+  border-radius: 50%;
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: 3.4px;
+  color: var(--color-accent-text);
+}
+
+.hero-brand-name {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 25.5px;
+  letter-spacing: 3.4px;
+  color: var(--color-dark);
+}
+
+.hero-visual {
+  position: relative;
+  grid-column: 6 / span 7;
+  grid-row: 1 / span 2;
+  height: 664px;
+}
+
+.hero-visual-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.hero-visual-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  font-family: var(--font-en);
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 2.2px;
+  color: var(--color-white);
+}
+
+.hero-content {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  align-self: center;
+  padding: 72px 24px 64px 0;
+}
+
+.hero-lead {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19.5px;
+  letter-spacing: 1.04px;
+  color: var(--color-accent-text);
+}
+
+.hero-title {
+  padding-top: 16px;
+  font-weight: 500;
+  font-size: 60.48px;
+  line-height: 81.65px;
+  letter-spacing: 1.51px;
+  color: var(--color-dark);
+}
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap; /* 「サロン帰りのツヤ」の「ヤ」だけが改行されないように */
+}
+
+.hero-title-line--accent {
+  color: var(--color-darker);
+}
+
+.hero-text {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 16px;
+  line-height: 30.4px;
+  color: var(--color-text);
+}
+
+.hero-cta {
+  padding-top: 32px;
+}
+
+.cta-button--hero {
+  width: 471px;
+  border-color: var(--color-darker);
+  background-color: var(--color-darker);
+}
+
+/* =========================================================
+   詳細機能
+   ========================================================= */
+.features {
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-accent-text);
+}
+
+.features-body {
+  padding-top: var(--header-gap);
+}
+
+.features-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.features-visual {
+  grid-column: 1 / span 6;
+  height: 520px;
+}
+
+.feature-list {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-item {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 36px 32px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-white);
+}
+
+/* =========================================================
+   使用前後の比較
+   ========================================================= */
+.comparison {
+  border-bottom-color: var(--color-main);
+}
+
+.comparison-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: var(--header-gap);
+}
+
+.comparison-figure {
+  position: relative;
+  height: 471px;
+}
+
+.comparison-figure figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 88px;
+  padding: 10px 12px;
+  background-color: rgba(53, 40, 37, 0.9);
+  font-family: var(--font-en);
+  font-size: 14px;
+  line-height: 16.5px;
+  letter-spacing: 1.76px;
+  text-align: center;
+  color: var(--color-white);
+}
+
+.comparison-points {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: 64px;
+}
+
+.point-list {
+  grid-column: 1 / span 7;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--grid-gap);
+}
+
+.point-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-white);
+}
+
+.moisture-card {
+  position: relative;
+  grid-column: 8 / span 5;
+  min-height: 310px;
+  padding: 32px;
+  overflow: hidden;
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.moisture-label {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 2.4px;
+}
+
+.moisture-value {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 8px;
+  font-family: var(--font-en);
+  font-weight: 500;
+}
+
+/* 数字が強くなりすぎないよう、デザイン値(72px)より控えめにしている */
+.moisture-value-num {
+  font-size: 52px;
+  line-height: 56px;
+  letter-spacing: 1px;
+}
+
+.moisture-value-unit {
+  padding-bottom: 8px;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.moisture-chart {
+  position: absolute;
+  top: 162px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100px;
+  border-bottom: 1px solid rgba(53, 40, 37, 0.4);
+}
+
+.moisture-bar {
+  flex: 1 1 0;
+  height: var(--bar-height);
+  background-color: rgba(255, 255, 255, 0.72);
+  transform-origin: bottom;
+}
+
+.moisture-bar--active {
+  background-color: var(--color-dark);
+}
+
+.moisture-caption {
+  position: absolute;
+  top: 272px;
+  left: 32px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* =========================================================
+   使用方法
+   ========================================================= */
+.how-to {
+  background-color: var(--color-surface);
+}
+
+.step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: var(--header-gap);
+}
+
+.step-item {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-white);
+}
+
+.step-image {
+  height: 306.5px;
+}
+
+.step-text {
+  padding: 24px;
+}
+
+.step-label {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 2.16px;
+  color: var(--color-accent-text);
+}
+
+.step-text .item-title {
+  padding-top: 8px;
+}
+
+/* =========================================================
+   カラーバリエーション
+   ========================================================= */
+.color-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: var(--header-gap);
+}
+
+.color-card {
+  padding: 12px;
+  background-color: var(--color-white);
+}
+
+.color-image {
+  height: 453px;
+}
+
+.color-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 8px 8px;
+}
+
+.color-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-swatch-line);
+  border-radius: 50%;
+}
+
+.color-swatch--black {
+  background-color: #292322;
+}
+
+.color-swatch--white {
+  background-color: #f6f2ef;
+}
+
+.color-name {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 3.2px;
+  color: var(--color-dark);
+}
+
+/* =========================================================
+   他シリーズとの比較（表）
+   ========================================================= */
+.spec {
+  background-color: var(--color-surface);
+}
+
+.spec-table-container {
+  margin-top: var(--header-gap);
+  border: 1px solid var(--color-line);
+}
+
+.spec-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.spec-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+  font-size: 18px;
+  line-height: 22.5px;
+  color: var(--color-dark);
+}
+
+.spec-col-label { width: 20.9%; }
+.spec-col-pro { width: 29.7%; }
+.spec-col-standard { width: 25.2%; }
+.spec-col-basic { width: 24.2%; }
+
+.spec-table th,
+.spec-table td {
+  height: 63px;
+  padding: 20px 16px;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.spec-table tr > :last-child {
+  border-right: none;
+}
+
+.spec-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.spec-table thead th {
+  border-bottom: none;
+  background-color: var(--color-pink-light);
+  font-weight: 500;
+}
+
+.spec-table thead .spec-th-label {
+  text-align: left;
+}
+
+.spec-table tbody th {
+  background-color: var(--color-surface);
+  font-weight: 700;
+  text-align: left;
+}
+
+.spec-table td {
+  font-weight: 400;
+}
+
+.spec-table .is-pro {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.spec-table .spec-price {
+  font-size: 24px;
+}
+
+/* =========================================================
+   お客様の声
+   ========================================================= */
+.voice-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: var(--header-gap);
+}
+
+.voice-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 268px;
+  padding: 32px;
+  background-color: var(--color-white);
+}
+
+.voice-stars {
+  font-family: var(--font-en);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2.88px;
+  color: var(--color-accent-text);
+}
+
+.voice-text {
+  padding-top: 24px;
+  font-size: 16px;
+  line-height: 30.4px;
+  color: var(--color-dark);
+}
+
+.voice-name {
+  margin-top: auto;
+  padding-top: 28px;
+  font-size: 14px;
+  line-height: 19.5px;
+  color: var(--color-text-sub);
+}
+
+.voice-note {
+  padding-top: 32px;
+  font-size: 15px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--color-text-sub);
+}
+
+/* =========================================================
+   最後のCTA
+   ========================================================= */
+.cta {
+  padding: 80px 0;
+  background-color: var(--color-dark);
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 560px;
+  background-color: var(--color-surface);
+}
+
+.cta-image {
+  min-height: 560px;
+}
+
+.cta-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px;
+}
+
+.cta-label {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 21px;
+  letter-spacing: 3.08px;
+  color: var(--color-accent-text);
+}
+
+.cta-title {
+  padding-top: 16px;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 60px;
+  color: var(--color-dark);
+}
+
+.cta-text {
+  padding-top: 16px;
+  font-size: 16px;
+  line-height: 28.8px;
+  color: var(--color-text);
+}
+
+.price--cta {
+  width: 100%;
+  margin-top: 32px;
+}
+
+.cta-button-wrap {
+  padding-top: 24px;
+}
+
+.cta-button--purchase {
+  width: 517px;
+}
+
+/* =========================================================
+   他シリーズの紹介
+   ========================================================= */
+.series {
+  padding: 72px 0;
+  background-color: var(--color-pink-light);
+}
+
+.series-title {
+  padding-top: 12px;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: 1.44px;
+  color: var(--color-dark);
+}
+
+.series-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-top: 40px;
+}
+
+.series-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 240px;
+  padding: 20px 16px;
+  border-top: 1px solid var(--color-line-dark);
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.series-name {
+  display: flex;
+  align-items: center;
+  min-height: 67px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 21px;
+  text-align: center;
+  color: var(--color-dark);
+}
+
+.series-icon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+/* =========================================================
+   フッター
+   ========================================================= */
+.footer {
+  padding: 64px 0 32px;
+  background-color: var(--color-surface);
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-logo {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 33px;
+  letter-spacing: 4.84px;
+  color: var(--color-dark);
+}
+
+.footer-nav {
+  padding-top: 24px;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.footer-nav a {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text);
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.footer-sns {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-sns a {
+  display: grid;
+  place-items: center;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  font-family: var(--font-en);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-dark);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-sns a:hover {
+  border-color: var(--color-dark);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.footer-bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-en);
+  font-size: 11px;
+  line-height: 16.5px;
+  letter-spacing: 1.32px;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   スクロール時のフェードイン（JSで .is-visible を付与）
+   ========================================================= */
+.js-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js-fade.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   PC幅が1440px未満のときの調整（769px〜1439px）
+   ========================================================= */
+@media (max-width: 1200px) {
+  :root {
+    --container-padding: 40px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 3.9vw, 60.48px);
+    line-height: 1.35;
+  }
+
+  .hero-content {
+    padding-right: 0;
+  }
+
+  .cta-button--hero,
+  .cta-button--purchase {
+    width: 100%;
+  }
+
+  .feature-item {
+    padding: 28px 24px;
+  }
+}
+
+/* =========================================================
+   SP（768px以下）
+   ========================================================= */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 16px;
+    --grid-gap: 24px;
+    --section-padding: 80px;
+    --header-gap: 40px;
+  }
+
+  /* 見出し */
+  .section-title {
+    font-size: 26px;
+    line-height: 39px;
+    letter-spacing: 1.56px;
+  }
+
+  .section-lead {
+    line-height: 28.5px;
+  }
+
+  .spec .section-label,
+  .voice .section-label {
+    font-size: 13px;
+  }
+
+  .item-title {
+    font-size: 17px;
+    line-height: 26.35px;
+  }
+
+  /* ヒーロー */
+  .hero {
+    padding: 24px 0 72px;
+    background:
+      radial-gradient(circle at 10% 35%, rgba(217, 165, 160, 0.18) 0, rgba(217, 165, 160, 0) 180px),
+      var(--color-main);
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 24px;
+    min-height: 0;
+  }
+
+  .hero-brand-wrap,
+  .hero-visual,
+  .hero-content {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hero-brand-wrap {
+    padding-top: 0;
+  }
+
+  .hero-visual {
+    height: auto;
+    aspect-ratio: 370 / 320;
+  }
+
+  .hero-content {
+    padding: 16px 0 0;
+  }
+
+  .hero-title {
+    font-size: 36.18px;
+    line-height: 48.84px;
+    letter-spacing: 0.9px;
+  }
+
+  .hero-text {
+    padding-bottom: 20px;
+  }
+
+  .cta-button--hero {
+    width: 320px;
+    border-color: var(--color-dark);
+    background-color: var(--color-dark);
+  }
+
+  /* 詳細機能 */
+  .features {
+    border-bottom-color: var(--color-line);
+  }
+
+  .features-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features-visual,
+  .feature-list {
+    grid-column: 1;
+  }
+
+  .features-visual {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* 番号を本文の横ではなく上に置き、本文の幅を広く取る */
+  .feature-item,
+  .point-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .feature-item {
+    padding: 24px 20px;
+  }
+
+  /* 使用前後の比較 */
+  .comparison {
+    border-bottom-color: var(--color-line);
+  }
+
+  .comparison-images {
+    gap: 12px;
+  }
+
+  .comparison-figure {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .comparison-figure figcaption {
+    min-width: 72px;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 15px;
+    letter-spacing: 1.6px;
+  }
+
+  .comparison-points {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 48px;
+  }
+
+  .point-list,
+  .moisture-card {
+    grid-column: 1;
+  }
+
+  .point-list {
+    gap: 16px;
+  }
+
+  .moisture-value-num {
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .moisture-value-unit {
+    padding-bottom: 6px;
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .moisture-chart {
+    top: 146px;
+  }
+
+  .moisture-caption {
+    top: 256px;
+  }
+
+  .moisture-card {
+    min-height: 290px;
+  }
+
+  .point-item {
+    padding: 24px 20px;
+  }
+
+  /* 使用方法 */
+  .step-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step-image {
+    height: auto;
+    aspect-ratio: 368 / 276;
+  }
+
+  /* カラーバリエーション */
+  .color-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .color-card {
+    padding: 6px;
+  }
+
+  .color-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .color-label {
+    gap: 8px;
+    padding-top: 14px;
+  }
+
+  .color-name {
+    font-size: 15px;
+    line-height: 19.5px;
+    letter-spacing: 2.6px;
+  }
+
+  /* 他シリーズとの比較（表は横スクロール） */
+  .spec-table {
+    width: 680px;
+    font-size: 15px;
+  }
+
+  .spec-table .spec-price {
+    font-size: 15px;
+  }
+
+  /* お客様の声 */
+  .voice-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .voice-card {
+    min-height: 240px;
+    padding: 28px 24px;
+  }
+
+  .voice-note {
+    font-size: 14px;
+  }
+
+  /* 最後のCTA */
+  .cta-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .cta-image {
+    min-height: 0;
+    aspect-ratio: 370 / 320;
+  }
+
+  .cta-content {
+    padding: 40px 24px;
+  }
+
+  .cta-title {
+    font-size: 26px;
+    line-height: 39px;
+  }
+
+  .cta-button--purchase {
+    width: 320px;
+  }
+
+  /* 他シリーズの紹介 */
+  .series-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .series-card {
+    justify-content: center;
+    min-height: 116px;
+  }
+
+  .series-name {
+    min-height: 0;
+  }
+
+  /* フッター */
+  .footer-top {
+    flex-direction: column;
+  }
+}
